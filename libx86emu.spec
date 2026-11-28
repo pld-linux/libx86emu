@@ -1,6 +1,6 @@
 #
 # Conditional build:
-%bcond_without	tests	# build without tests
+%bcond_without	tests	# test suite
 #
 Summary:	x86 CPU real mode emulator
 Summary(pl.UTF-8):	Emulator trybu rzeczywistego procesorów Intel x86
@@ -27,7 +27,7 @@ rozszerzonych funkcjach do logowania wykonywania.
 Summary:	Header files for x86emu library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki x86emu
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 Obsoletes:	x86emu-devel < 1
 
 %description devel
@@ -40,7 +40,7 @@ Pliki nagłówkowe biblioteki x86emu.
 Summary:	Static x86emu library
 Summary(pl.UTF-8):	Statyczna biblioteka x86emu
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 
 %description static
 Static x86emu library.
@@ -92,7 +92,7 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc LICENSE README.md
-%attr(755,root,root) %{_libdir}/libx86emu.so.*.*
+%{_libdir}/libx86emu.so.*.*
 %ghost %{_libdir}/libx86emu.so.3
 
 %files devel
